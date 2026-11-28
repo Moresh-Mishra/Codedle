@@ -1,0 +1,121 @@
+{
+  "id": "puzzle_002",
+  "answer": "Kaprekar",
+  "pattern": [
+    8
+  ],
+  "display": "________",
+  "hints": [
+    "I am the surname of someone who studied patterns in whole numbers.",
+    "My famous routine rearranges decimal digits before doing arithmetic.",
+    "My routine keeps leading zeroes when it needs four positions.",
+    "My four-digit routine fixes 6174: 7641 minus 1467 returns 6174.",
+    "The Indian recreational mathematician D. R. K_______ gave this constant its name."
+  ],
+  "challenges": [
+    {
+      "type": "output_prediction",
+      "title": "Trace the ticket digits",
+      "prompt": "What pair of digits does this print, without spaces? Original mystery by ModuMath.",
+      "code": "ticket = \"4071\"\nordered = sorted(ticket)\nprint(ordered[0] + ordered[-1])",
+      "answer": "07",
+      "language": "python"
+    },
+    {
+      "type": "fill_blank",
+      "title": "Keep the empty places",
+      "prompt": "Fill the blank with a string method call so every nonnegative input below 10000 has four positions.",
+      "code": "def ticket(n):\n    return str(n).______",
+      "answer": "zfill(4)",
+      "test_cases": [
+        {
+          "input": 63,
+          "expected": "0063"
+        },
+        {
+          "input": 1000,
+          "expected": "1000"
+        },
+        {
+          "input": 0,
+          "expected": "0000"
+        }
+      ],
+      "language": "python"
+    },
+    {
+      "type": "bug_fix",
+      "title": "Read the opposite end",
+      "prompt": "The input is a nonempty string of digits already in ascending order. Replace the return line so the largest arrangement is returned as an integer.",
+      "code": "def largest(ascending):\n    return int(ascending)",
+      "answer": "return int(ascending[::-1])",
+      "test_cases": [
+        {
+          "input": "0127",
+          "expected": 7210
+        },
+        {
+          "input": "0044",
+          "expected": 4400
+        }
+      ],
+      "language": "python"
+    },
+    {
+      "type": "reorder_lines",
+      "title": "One subtraction step",
+      "prompt": "Arrange the four lines to subtract the smallest arrangement from the largest.",
+      "lines": [
+        "    low = int(\"\".join(digits))",
+        "def gap(n):",
+        "    return int(\"\".join(reversed(digits))) - low",
+        "    digits = sorted(str(n).zfill(4))"
+      ],
+      "answer": [
+        "def gap(n):",
+        "    digits = sorted(str(n).zfill(4))",
+        "    low = int(\"\".join(digits))",
+        "    return int(\"\".join(reversed(digits))) - low"
+      ],
+      "language": "python"
+    },
+    {
+      "type": "combo",
+      "title": "Count bundles of nine",
+      "prompt": "hi and lo are integers formed from the same four digits, with hi >= lo. Their difference is divisible by 9. Replace the return line: fix the order of subtraction and fill in the divisor, returning an integer.",
+      "code": "def bundles(hi, lo):\n    return (lo - hi) // ______",
+      "answer": "return (hi - lo) // 9",
+      "test_cases": [
+        {
+          "input": [
+            4321,
+            1234
+          ],
+          "expected": 343
+        },
+        {
+          "input": [
+            7641,
+            1467
+          ],
+          "expected": 686
+        },
+        {
+          "input": [
+            2222,
+            2222
+          ],
+          "expected": 0
+        }
+      ],
+      "language": "python"
+    }
+  ],
+  "roasts": [
+    "The digits are still waiting for their turn.",
+    "One more shuffle might help.",
+    "Mind the zero at the front.",
+    "Try reading the row from the other end.",
+    "That was a scenic route through the digits."
+  ]
+}
